@@ -13,7 +13,10 @@ public class Login {
 
     public static DetectorRiesgoService2 detectorGlobal = new DetectorRiesgoService2();
     public static ReaccionService2 reaccionGlobal = new ReaccionService2();
+    public static ComentarioService2 comentarioGlobal = new ComentarioService2();
     public static RedApoyoService2 redGlobal = new RedApoyoService2();
+
+    public static CorreoService2 correoGlobal = new CorreoService2(); // ✅ NUEVO
 
     public Login() {
         btnLogin.addActionListener(e -> iniciarSesion());
@@ -34,7 +37,13 @@ public class Login {
             return;
         }
 
-        Ventana v = new Ventana(Login.detectorGlobal, Login.reaccionGlobal, Login.redGlobal);
+        Ventana v = new Ventana(
+                Login.detectorGlobal,
+                Login.reaccionGlobal,
+                Login.comentarioGlobal,
+                Login.redGlobal,
+                Login.correoGlobal
+        );
 
         if (esStaff) v.aplicarRol("STAFF");
         else v.aplicarRol("ESTUDIANTE");
